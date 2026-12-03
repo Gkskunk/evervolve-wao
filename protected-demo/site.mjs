@@ -19,7 +19,7 @@ function releasedProjects(projects) {
 
 const demoNames = {
   'wao-platform':'WAO Platform', 'evervolve-wao':'Evervolve AI', 'evervolve-pathways-hollywood':'Hollywood Pathways',
-  'telcoin-builder-wao':'Telcoin Builder', 'arcs-la-wao':'ARCS LA Story Studio', 'cahoots-wao':'Cahoots WAO',
+  'custom-agency-swarms':'Custom Agency Swarms', 'telcoin-builder-wao':'Telcoin Builder', 'arcs-la-wao':'ARCS LA Story Studio', 'cahoots-wao':'Cahoots WAO',
 };
 
 function releaseCard(project) {
@@ -55,16 +55,25 @@ export async function serveSite(request, env, projects = []) {
   const response = new Response(source.body,{status:path === '/404.html' ? 404 : 200,
     headers:{'Content-Type':source.headers.get('Content-Type') || 'application/octet-stream'}});
   if (request.method === 'HEAD' || path === '/favicon.svg') return response;
-  const releases = releasedProjects(projects);
+  let releases = [];
+  if (path === '/') {
+    try {
+      releases = releasedProjects(typeof projects === 'function' ? await projects() : projects);
+    } catch {
+      // The pilot and original landing page remain available during a directory outage.
+      releases = null;
+    }
+  }
+  const directoryLink = '<a href="https://wao-demo.kerr-greg.workers.dev/">Open the protected WAO directory</a>';
   return new HTMLRewriter()
     .on('link[href^="https://"]', {element:el=>el.remove()})
     .on('meta[property="og:url"], meta[property="og:image"], meta[name="twitter:image"]',{element:el=>el.remove()})
     .on('.marquee, script[type="application/ld+json"]',{element:el=>el.remove()})
-    .on('.stats',{element:el=>el.setInnerContent('<li>Verified demo releases<b>' + releases.length + '</b></li>' +
+    .on('.stats',{element:el=>el.setInnerContent((releases ? '<li>Verified demo releases<b>' + releases.length + '</b></li>' : '') +
       '<li><a href="/pilot">First WAO pilot issues</a></li>',{html:true})})
     .on('#network-title',{element:el=>el.setInnerContent('Explore the WAO demos')})
     .on('#network .intro',{element:el=>el.setInnerContent('Each project opens its own protected demonstration.')})
-    .on('#network .grid',{element:el=>el.setInnerContent(releases.map(releaseCard).join(''),{html:true})})
+    .on('#network .grid',{element:el=>el.setInnerContent(releases ? releases.map(releaseCard).join('') : directoryLink,{html:true})})
     .on('a[href]', {element(el) {
       const href = el.getAttribute('href');
       if (destinations.has(href)) {
