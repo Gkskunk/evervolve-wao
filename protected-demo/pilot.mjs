@@ -12,7 +12,7 @@ export async function readPilot(requestIssues = (url, init) => fetch(url, init))
   try {
     const response = await requestIssues(api, {
       headers:{'User-Agent':'Evervolve-First-WAO', Accept:'application/vnd.github+json'},
-      redirect:'error', signal:AbortSignal.timeout(5000), cf:{cacheEverything:true, cacheTtlByStatus:{'200-299':300,'400-599':0}},
+      redirect:'manual', signal:AbortSignal.timeout(5000), cf:{cacheEverything:true, cacheTtlByStatus:{'200-299':300,'400-599':0}},
     });
     if (!response.ok) {
       fallbackReason = 'github_http_' + response.status;
