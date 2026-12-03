@@ -7,13 +7,18 @@ const escapes = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, char => escapes[char]);
 
 // Use only the nine public issues filed for the First WAO pilot. Never forward a caller's headers.
-export async function readPilot(requestIssues = fetch) {
+export async function readPilot(requestIssues = (url, init) => fetch(url, init)) {
+  let fallbackReason = 'source_unreachable';
   try {
     const response = await requestIssues(api, {
       headers:{'User-Agent':'Evervolve-First-WAO', Accept:'application/vnd.github+json'},
-      redirect:'error', signal:AbortSignal.timeout(3500), cf:{cacheEverything:true, cacheTtl:300},
+      redirect:'error', signal:AbortSignal.timeout(5000), cf:{cacheEverything:true, cacheTtlByStatus:{'200-299':300,'400-599':0}},
     });
-    if (!response.ok) throw new Error('GitHub unavailable');
+    if (!response.ok) {
+      fallbackReason = 'github_http_' + response.status;
+      throw new Error('GitHub unavailable');
+    }
+    fallbackReason = 'incomplete_source';
     const rows = await response.json();
     const issues = numbers.map(number => {
       const row = rows.find(candidate => candidate.number === number);
@@ -24,7 +29,7 @@ export async function readPilot(requestIssues = fetch) {
     });
     return {source:repo, retrieval:'github', checkedAt:new Date().toISOString(), issues};
   } catch {
-    return {source:repo, retrieval:'release_snapshot', ...snapshot};
+    return {source:repo, retrieval:'release_snapshot', fallbackReason, ...snapshot};
   }
 }
 
