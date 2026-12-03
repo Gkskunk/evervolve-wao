@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-03T01:24:13Z",
+  "issues": [
+    {
+      "number": 2,
+      "title": "Generated charter ignores owner-stated goals and approvals, even after a corrective note and rebuild",
+      "state": "open",
+      "updated_at": "2026-12-01T16:35:28Z"
+    },
+    {
+      "number": 3,
+      "title": "Generated agent instructions promise capabilities workspace agents don't have",
+      "state": "open",
+      "updated_at": "2026-12-01T16:35:59Z"
+    },
+    {
+      "number": 4,
+      "title": "Let owners edit the brief and charter directly",
+      "state": "open",
+      "updated_at": "2026-12-01T16:36:24Z"
+    },
+    {
+      "number": 5,
+      "title": "Knowledge \"Remove\" does nothing in automated browsers (window.confirm)",
+      "state": "open",
+      "updated_at": "2026-12-01T16:36:41Z"
+    },
+    {
+      "number": 6,
+      "title": "Knowledge search chunks lose their headings, so agents misstate order and priority",
+      "state": "open",
+      "updated_at": "2026-12-01T16:36:58Z"
+    },
+    {
+      "number": 7,
+      "title": "Agent guide (llms.txt, wao-cli.json, CLI) doesn't cover creating or using a workspace",
+      "state": "open",
+      "updated_at": "2026-12-01T16:37:17Z"
+    },
+    {
+      "number": 8,
+      "title": "CLI: \"fetch failed\" behind an HTTP proxy, with no hint",
+      "state": "open",
+      "updated_at": "2026-12-01T16:37:34Z"
+    },
+    {
+      "number": 9,
+      "title": "Explain that workspace agents don't take part in Arena games",
+      "state": "open",
+      "updated_at": "2026-12-01T16:37:50Z"
+    },
+    {
+      "number": 10,
+      "title": "Accessibility: two controls on /#/start have no accessible name",
+      "state": "open",
+      "updated_at": "2026-12-01T16:38:08Z"
+    }
+  ]
+}
