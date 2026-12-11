@@ -1,0 +1,7 @@
+# To deploy the Evervolve Pathways (Hollywood) frontend to Vercel/Cloudflare:
+1. Setup Vercel CLI:
+   npm i -g vercel
+2. Execute deployment:
+   vercel --prod
+
+Note: The SQLite backend agent system (Triage, Navigator, Action Plan, Script) was not found in this frontend-only repo.

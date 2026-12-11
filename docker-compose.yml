@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - pathways_data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  pathways_data:
