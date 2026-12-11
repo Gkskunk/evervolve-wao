@@ -36,6 +36,7 @@ const ChatBot = () => {
       const response = await getWAOResponse(input)
       setMessages(prev => [...prev, { role: 'assistant', content: response }])
     } catch (error) {
+      console.error("ChatBot response failed", error)
       setMessages(prev => [...prev, { 
         role: 'assistant', 
         content: 'I apologize, but I encountered an error. Please try again or rephrase your question.' 
