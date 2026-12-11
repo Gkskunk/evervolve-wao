@@ -1,0 +1,15 @@
+.vercel
+.env*
+
+# Dependencies are installed from package-lock.json, never committed
+node_modules/
+
+# Python / local runtime artifacts
+__pycache__/
+*.pyc
+*.log
+*.pid
+
+# Generated reports (regenerate locally)
+lint_results.txt
+graphify-out/
